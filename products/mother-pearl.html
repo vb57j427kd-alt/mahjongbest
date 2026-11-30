@@ -242,9 +242,18 @@ body{font-family:var(--fb);background:var(--bg);color:var(--t1);line-height:1.6}
 <div id="orderFormWrap"><h3>Place Your Order</h3><p class="product-name" id="orderProductName"></p>
 <form class="order-form" id="orderForm" onsubmit="submitOrder(event)"><div class="form-group"><label>Full Name *</label><input type="text" id="orderName" placeholder="John Smith" required></div>
 <div class="form-group"><label>Phone / WhatsApp *</label><input type="tel" id="orderPhone" placeholder="+1 234 567 8900" required></div>
+<div class="form-group"><label>Email *</label><input type="email" id="orderEmail" placeholder="you@example.com" required></div>
 <div class="form-group"><label>Shipping Address *</label><input type="text" id="orderAddress" placeholder="123 Main St, Apt 4B" required></div>
 <div class="form-group"><label>City / State / ZIP *</label><input type="text" id="orderCityZip" placeholder="New York, NY 10001" required></div>
 <div class="form-actions"><button type="button" class="btn-cancel" onclick="closeOrder()">Cancel</button><button type="submit" class="btn-submit">Submit Order</button></div></form></div>
+
+<div id="orderError" style="display:none;">
+<h4 style="margin-bottom:8px;">Your order did not reach us</h4>
+<p style="color:var(--text-secondary);font-size:.9rem;margin-bottom:10px;">The form could not be delivered. Nothing has been sent yet, and no payment should be made. Send the same details by email &mdash; the button below opens a pre-filled message &mdash; or message WhatsApp +86 186 6969 3290.</p>
+<pre id="orderErrorText" style="white-space:pre-wrap;font-family:inherit;font-size:.82rem;text-align:left;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:10px;margin-bottom:12px;"></pre>
+<a id="orderErrorMail" class="btn-submit" style="display:block;text-align:center;text-decoration:none;margin-bottom:8px;" href="mailto:yale@mahjongbest.com">Email this order to yale@mahjongbest.com</a>
+<button type="button" class="btn-cancel" onclick="closeOrder()">Close</button>
+</div>
 <div class="order-success" id="orderSuccess"><div class="check-icon">✅</div><h4>Order Submitted!</h4><p style="margin-bottom:4px;">Your order details have been sent to us. Please complete payment using the bank details below.</p>
 <div class="bank-card"><div style="color:var(--gold);font-weight:600;margin-bottom:12px;font-size:.88rem;">🏦 Bank Transfer</div>
 <div class="bank-row"><span class="blabel">Beneficiary</span><span class="bvalue">Zaozhuang China Best Technology Co., Ltd.</span></div>
@@ -259,9 +268,39 @@ body{font-family:var(--fb);background:var(--bg);color:var(--t1);line-height:1.6}
 </div></div>
 <script>
 var currentOrderProduct=''
-function openOrder(n){currentOrderProduct=n;document.getElementById('orderProductName').textContent='Product: '+n;document.getElementById('orderFormWrap').style.display='block';document.getElementById('orderSuccess').style.display='none';document.getElementById('orderForm').reset();document.getElementById('orderOverlay').classList.add('open')}
+function openOrder(n){currentOrderProduct=n;document.getElementById('orderProductName').textContent='Product: '+n;document.getElementById('orderFormWrap').style.display='block';document.getElementById('orderSuccess').style.display='none';var oe=document.getElementById('orderError');if(oe)oe.style.display='none';document.getElementById('orderForm').reset();document.getElementById('orderOverlay').classList.add('open')}
 function closeOrder(){document.getElementById('orderOverlay').classList.remove('open')}
-function submitOrder(e){e.preventDefault();var n=document.getElementById('orderName').value.trim(),p=document.getElementById('orderPhone').value.trim(),a=document.getElementById('orderAddress').value.trim(),c=document.getElementById('orderCityZip').value.trim();if(!n||!p||!a||!c)return;var d=new Date().toISOString().split('T')[0];;var fd=new FormData();fd.append('product',currentOrderProduct);fd.append('name',n);fd.append('phone',p);fd.append('address',a);fd.append('cityzip',c);fd.append('date',d);fetch('https://formspree.io/f/xeeynyba',{method:'POST',body:fd,headers:{Accept:'application/json'}}).catch(function(){});document.getElementById('orderFormWrap').style.display='none';document.getElementById('orderSuccess').style.display='block'}
+function submitOrder(e){
+  e.preventDefault();
+  var n=document.getElementById('orderName').value.trim(),p=document.getElementById('orderPhone').value.trim(),em=document.getElementById('orderEmail').value.trim(),a=document.getElementById('orderAddress').value.trim(),c=document.getElementById('orderCityZip').value.trim();
+  if(!n||!p||!em||em.indexOf('@')<1||!a||!c)return;
+  var NL=String.fromCharCode(10);
+  var d=new Date().toISOString().split('T')[0];
+  var fd=new FormData();
+  fd.append('product',currentOrderProduct);fd.append('name',n);fd.append('phone',p);fd.append('email',em);fd.append('address',a);fd.append('cityzip',c);fd.append('date',d);
+  var fp='xeeynyba';
+  var btn=document.querySelector('#orderForm .btn-submit');
+  var done=function(){if(btn){btn.disabled=false;btn.textContent='Submit Order'}};
+  var fail=function(){
+    done();
+    var txt=['Product: '+currentOrderProduct,'Name: '+n,'Phone/WhatsApp: '+p,'Email: '+em,'Shipping address: '+a,'City/State/ZIP: '+c,'Date: '+d].join(NL);
+    document.getElementById('orderErrorText').textContent=txt;
+    document.getElementById('orderErrorMail').href='mailto:yale@mahjongbest.com?subject='+encodeURIComponent('Order request: '+currentOrderProduct)+'&body='+encodeURIComponent(txt);
+    document.getElementById('orderFormWrap').style.display='none';
+    document.getElementById('orderSuccess').style.display='none';
+    document.getElementById('orderError').style.display='block';
+  };
+  if(btn){btn.disabled=true;btn.textContent='Sending...'}
+  fetch('https://formspree.io/f/'+fp,{method:'POST',body:fd,headers:{Accept:'application/json'}})
+    .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r;})
+    .then(function(){
+      done();
+      document.getElementById('orderError').style.display='none';
+      document.getElementById('orderFormWrap').style.display='none';
+      document.getElementById('orderSuccess').style.display='block';
+    })
+    .catch(fail);
+}
 </script>
 </body>
 </html>
