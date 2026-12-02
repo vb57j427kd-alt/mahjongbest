@@ -108,8 +108,17 @@ body {
   transition: color 0.2s; letter-spacing: 0.3px;
 }
 .nav-links a:hover { color: var(--gold-light); }
-/* nav density: 9 items must fit between 641px and 1100px without crowding */
+/* nav density: 9 links - tighten spacing 901-1100px, collapse to hamburger below 900px */
 @media (max-width: 1100px) { .nav-links { gap: 16px; } .nav-links a { font-size: 0.82rem; } }
+@media (max-width: 900px) {
+  .nav-links { display: none; }
+  .menu-toggle { display: flex; }
+  .nav-links.mobile-open {
+    display: flex; flex-direction: column; position: absolute;
+    top: 72px; left: 0; right: 0; background: var(--bg-secondary);
+    padding: 24px; gap: 16px; border-bottom: 1px solid var(--border);
+  }
+}
 .nav-cta {
   background: linear-gradient(135deg, var(--gold), var(--gold-dark));
   color: var(--bg-primary) !important;
