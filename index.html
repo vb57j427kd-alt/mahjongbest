@@ -108,6 +108,8 @@ body {
   transition: color 0.2s; letter-spacing: 0.3px;
 }
 .nav-links a:hover { color: var(--gold-light); }
+/* nav density: 9 items must fit between 641px and 1100px without crowding */
+@media (max-width: 1100px) { .nav-links { gap: 16px; } .nav-links a { font-size: 0.82rem; } }
 .nav-cta {
   background: linear-gradient(135deg, var(--gold), var(--gold-dark));
   color: var(--bg-primary) !important;
@@ -418,6 +420,7 @@ body {
       <li><a href="#tiles">Tiles</a></li>
       <li><a href="#racks">Racks</a></li>
       <li><a href="#bags">Bags</a></li>
+      <li><a href="#mats">Mats</a></li>
       <li><a href="/blog/">Blog</a></li>
       <li><a href="#oem">OEM/ODM</a></li>
       <li><a href="#features">Why Us</a></li>
@@ -457,7 +460,7 @@ body {
 <!-- Featured Collection -->
 <section class="section" id="products">
   <div class="section-inner">
-    <div class="section-label">Featured Collection &middot; <span id="catalogCount">22</span> Designs</div>
+    <div class="section-label">Featured Collection &middot; <span id="catalogCount">25</span> Designs</div>
     <h2 class="section-title">Trending Now</h2>
     <p class="section-subtitle">Each set includes 160+ acrylic tiles with custom-engraved jokers, matching pushers, wind indicator, dice, and luxury case. All patterns are original and IP-safe. As mahjong goes mainstream — national big-box and craft chains all stocked sets this year, while luxury fashion houses push the designer edge — the boutique advantage is design: trend-first colorways the big-box racks don't carry. This season that means the dark-and-moody botanicals and warm neutrals the six sets below lead with. Hosting and design blogs have already named the look <strong>mahjongcore</strong> — the 2026 aesthetic in which the set itself is styled like decor and photographed as often as it is played, which puts finish and tile-face art at the center of the sale. Beyond colorways, the season's boldest pattern direction is animal print: leopard sets with black-and-gold detailing now rank among the top listings on the major marketplaces — a signal that distinctive tile art, not just color, is what moves this season. <strong>Themed tile art is the next lane:</strong> the major marketplaces already list Christmas sets built around Santa, nutcracker and candy-cane artwork — Etsy's christmas mahjong market alone runs past 5,000 items — alongside illustrated garden and songbird designs, and pink Christmas now reads as a shelf of its own, with pink-tree tile faces and nutcracker artwork filed under holiday gifts for her. These sets stand out by their tile faces rather than by a new color story, and one buyer's review puts the test plainly: holiday art that reads festive without going over the top can stay on the table into January under a different mat. Chinoiserie is the same story in a heritage key: 2026's aesthetic-set roundups now lead with pagoda scenes, phoenix artwork and blue-and-white bamboo, and buyers talk about those sets as pieces they leave out between games — the mahjongcore brief in its purest form. For a boutique that is a lever a seasonal launch can pull on its own: custom joker and tile-face artwork, with no change to tile material or specs.</p>
     <div class="products-grid">
@@ -752,6 +755,61 @@ body {
   </div>
 </section>
 
+<!-- Mahjong Mats -->
+<section class="section" id="mats">
+  <div class="section-inner">
+    <div class="section-label">Mahjong Mats</div>
+    <h2 class="section-title">Table Mats & Play Surfaces</h2>
+    <p class="section-subtitle">Non-slip neoprene and natural-rubber table mats — 31.5-inch square, water-resistant, rolled or folded with a carry bag. Packaging and size customization available on request.</p>
+    <div class="products-grid">
+
+      <a href="/products/mahjong-mat-peacock.html" class="product-card">
+        <div class="product-img-wrap">
+          <img src="https://s.alicdn.com/@sc04/kf/H293251c041ca4f3a9d158667ec78c24fC/Mahjong-Table-Mat-Green-Chinoiserie-Peacock-Non.jpg?hasNWGrade=1" alt="Green Chinoiserie Peacock Mahjong Mat" width="400" height="280" loading="lazy" decoding="async">
+          <span class="product-badge">New</span>
+        </div>
+        <div class="product-body">
+          <h3>Chinoiserie Peacock Mat</h3>
+          <p class="product-desc">Peacock artwork on deep green, 31.5 × 31.5 in, 2 mm neoprene non-slip backing with a water-resistant top. Ships rolled in a shoulder-strap carry bag, seven colorways.</p>
+          <div class="product-price-row">
+            <span class="product-price">$13.41</span>
+            <span class="product-moq">/ piece · MOQ 1</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="/products/mahjong-mat-pear-blossom.html" class="product-card">
+        <div class="product-img-wrap">
+          <img src="https://s.alicdn.com/@sc04/kf/Hac5e70d6a79f4e6f95dd7a9cd097ec994/Luxury-Chinoiserie-Bird-Pear-Blossom-American-Mahjong.jpg?hasNWGrade=1" alt="Chinoiserie Bird and Pear Blossom Mahjong Mat" width="400" height="280" loading="lazy" decoding="async">
+        </div>
+        <div class="product-body">
+          <h3>Bird & Pear Blossom Mat</h3>
+          <p class="product-desc">Chinoiserie birds and pear blossom on a foldable, washable mat. 31.5 × 31.5 in with a low-noise face for bare tables, in seven colorways.</p>
+          <div class="product-price-row">
+            <span class="product-price">$8.91 – $13.50</span>
+            <span class="product-moq">/ piece · MOQ 1</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="/products/mahjong-mat-rubber.html" class="product-card">
+        <div class="product-img-wrap">
+          <img src="https://s.alicdn.com/@sc04/kf/Ha303f348b3ff4b7baf097a46817a0911J/Classic-American-Mahjong-Table-Mat-Handmade-Foldable.jpg?hasNWGrade=1" alt="Classic Handmade Natural Rubber Mahjong Mat" width="400" height="280" loading="lazy" decoding="async">
+        </div>
+        <div class="product-body">
+          <h3>Natural Rubber Mat</h3>
+          <p class="product-desc">Handmade, foldable natural rubber with a breathable, eco-friendly face and classic American styling — a neutral surface that lets a patterned set carry the color.</p>
+          <div class="product-price-row">
+            <span class="product-price">$14.40 – $15.30</span>
+            <span class="product-moq">/ piece · MOQ 1</span>
+          </div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
 <!-- OEM Section -->
 <section class="section" id="oem">
   <div class="section-inner">
@@ -895,6 +953,7 @@ body {
           <li><a href="#tiles">More Tiles</a></li>
           <li><a href="#racks">Racks & Pushers</a></li>
           <li><a href="#bags">Mahjong Bags</a></li>
+          <li><a href="#mats">Mahjong Mats</a></li>
         </ul>
       </div>
       <div class="footer-col">
